@@ -1487,7 +1487,8 @@
 </style>
 <style>[data-notify]{display:none}</style><style>[data-notify]{display:none}</style><style>
 html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
-.hero-left,.hero-right,main,section,.container-editorial{min-width:0;max-width:100%}
+.hero-left,.hero-right,main,section,.container-editorial{min-width:0}
+@media (min-width:701px){.promo{max-width:1232px;margin:16px auto!important;width:calc(100% - 32px);box-sizing:border-box}.promo-items{max-width:540px}}
 #catalogCounter,.cat-tab-count{display:none!important}
 #perfumeria,#coleccion{scroll-margin-top:90px}
 .promo{display:block;margin:12px;padding:22px 16px;border-radius:20px;text-align:center;color:#fff;background:linear-gradient(135deg,#111110,#7f1d1d 60%,#dc2626)}
@@ -1578,10 +1579,27 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
       </a>
     </div>
   </header>
+<style>
+.promo-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:640px;margin:0 auto 16px}
+.promo .promo-items a{display:block;padding:6px;border-radius:14px;background:#fff;color:#111;font-weight:600;font-size:11px;line-height:1.25}
+.promo-items img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain}
+.promo-items b{display:block;font-size:16px;color:#b91c1c}
+</style>
 <div class="promo" role="region" aria-label="Promoción de perfumes">
 <strong>Perfumes en REMATE</strong>
-<p>Árabes y de diseñador. Compra a pedido o sepáralo: entrega en un máximo de 5 días hábiles.</p>
-<a href="#perfumeria" onclick="event.preventDefault();event.stopPropagation();const go=()=>document.getElementById('perfumeria').scrollIntoView({behavior:'instant'});go();setTimeout(go,250);setTimeout(go,900)">Ver perfumes ↓</a></div>
+<p>Los más buscados, árabes y de diseñador</p>
+<div class="promo-items" id="promoItems"></div>
+<a href="#perfumeria" data-ir>Ver todos los perfumes ↓</a>
+<p style="margin:12px auto 0;font-size:.85rem">A pedido o con separación · Entrega en máximo 5 días hábiles</p></div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{
+const box=document.getElementById('promoItems');
+box.innerHTML=['Khamrah Dukhan','Mandarin Sky EDP 100','1 Million'].map(n=>products.find(p=>p.collection&&p.name.includes(n)&&p.status!=='soldout')).filter(Boolean).map(p=>`<a href="#perfumeria" data-id="${p.id}"><img src="${getProductImages(p)[0]}" alt="${p.brand} ${p.name}">${p.name.replace(/ (EDP|Parfum).*/,'')}<b>${formatPrice(p.price)}</b></a>`).join('');
+box.onclick=e=>{const a=e.target.closest('[data-id]');if(a){e.preventDefault();openProductModal(+a.dataset.id)}};
+document.querySelector('.promo [data-ir]').onclick=e=>{e.preventDefault();e.stopPropagation();const go=()=>document.getElementById('perfumeria').scrollIntoView({behavior:'instant'});go();setTimeout(go,250);setTimeout(go,900)};
+}));
+</script>
+
 
 
   <!-- =====================================================================
