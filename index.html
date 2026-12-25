@@ -1583,6 +1583,8 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .promo-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:640px;margin:0 auto 16px}
 .promo .promo-items a{display:block;padding:6px;border-radius:14px;background:#fff;color:#111;font-weight:600;font-size:11px;line-height:1.25}
 .promo-items img{display:block;width:100%;aspect-ratio:4/5;object-fit:contain}
+.promo .promo-items a:nth-child(2){margin-top:18px}.promo .promo-items a:nth-child(3){margin-top:36px}
+.promo-items{align-items:start}
 .promo-items b{display:block;font-size:16px;color:#b91c1c}
 </style>
 <div class="promo" role="region" aria-label="Promoción de perfumes">
@@ -1594,7 +1596,7 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 <script>
 document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{
 const box=document.getElementById('promoItems');
-box.innerHTML=['Khamrah Dukhan','Mandarin Sky EDP 100','1 Million'].map(n=>products.find(p=>p.collection&&p.name.includes(n)&&p.status!=='soldout')).filter(Boolean).map(p=>`<a href="#perfumeria" data-id="${p.id}"><img src="${getProductImages(p)[0]}" alt="${p.brand} ${p.name}">${p.name.replace(/ (EDP|Parfum).*/,'')}<b>${formatPrice(p.price)}</b></a>`).join('');
+box.innerHTML=['1 Million','Odyssey Mega','Cookies & Cream'].map(n=>products.find(p=>p.collection&&p.name.includes(n)&&p.status!=='soldout')).filter(Boolean).map(p=>`<a href="#perfumeria" data-id="${p.id}"><img src="${getProductImages(p)[0]}" alt="${p.brand} ${p.name}">${p.name.replace(/ (EDP|Parfum).*/,'')}<b>${formatPrice(p.price)}</b></a>`).join('');
 box.onclick=e=>{const a=e.target.closest('[data-id]');if(a){e.preventDefault();openProductModal(+a.dataset.id)}};
 document.querySelector('.promo [data-ir]').onclick=e=>{e.preventDefault();e.stopPropagation();const go=()=>document.getElementById('perfumeria').scrollIntoView({behavior:'instant'});go();setTimeout(go,250);setTimeout(go,900)};
 }));
