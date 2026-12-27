@@ -1508,6 +1508,24 @@ html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
 }
 </style>
 <style>#adminToolbar,#adminModal,#perfumeAdmin{display:none!important}</style>
+<style>
+/* La ficha se desliza completa, también desde la foto */
+html:has(.modal-backdrop:not(.hidden)){overflow:hidden!important;overscroll-behavior:none}
+@media (max-width:767px){
+.product-modal-panel{overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.product-modal-panel>.modal-gallery-col,.product-modal-panel>.modal-info-col{flex:0 0 auto;overflow:visible}
+#closeProductModalBtn{position:sticky!important;top:.75rem!important;right:auto!important;align-self:flex-end;flex:0 0 auto;margin:.75rem .75rem -56px 0;background:#fff}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('productModal'),p=m.querySelector('.product-modal-panel');
+new MutationObserver(()=>{if(!m.classList.contains('hidden'))return;p.scrollTop=0}).observe(m,{attributes:true,attributeFilter:['class']})});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{const m=document.getElementById('productModal'),t=document.getElementById('modalStatus');
+const fix=()=>{const off=t.textContent.includes('AGOTADO');m.querySelectorAll('.modal-info-col button,.modal-info-col a').forEach(b=>{if(/carrito|Agotado/i.test(b.textContent)){b.dataset.txt??=b.innerHTML;b.disabled=off;b.style.opacity=off?.5:1;b.innerHTML=off?'Agotado hasta nuevo aviso':b.dataset.txt}else if(/WhatsApp/i.test(b.textContent)){b.dataset.txt??=b.innerHTML;b.innerHTML=off?'Consultar reposición por WhatsApp ↗':b.dataset.txt}})};
+new MutationObserver(fix).observe(t,{childList:true,subtree:true})});
+</script>
 </head>
 <body style="">
   <div class="paper-grain" aria-hidden="true"></div>
